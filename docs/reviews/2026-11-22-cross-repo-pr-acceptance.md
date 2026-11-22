@@ -28,7 +28,7 @@
 | LLM-data `645d8ad` (follow-up #9) | PASS | PASS | **PASS**: 13 public site files byte-identical to checked-out main | [quality and public check 44993503873](https://github.com/1998x-stack/LLM-data-tutorial/actions/runs/44993503873); [Pages 44993503547](https://github.com/1998x-stack/LLM-data-tutorial/actions/runs/44993503547) |
 | vLLM `b5fc238` (#2) | PASS | PASS (separate built-in workflow) | FAIL: custom publish job attempted forbidden Pages settings mutation (HTTP 403) | [custom 44992729564](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44992729564); [Pages 44992729171](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44992729171) |
 | vLLM `ba86796` (follow-up #3) | PASS | PASS | FAIL: live verifier found legacy 28.html has no H1; new chapters 01–18 and public bytes tested through chapter 18 | [custom 44993136317](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993136317); [Pages 44993135930](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993135930) |
-| vLLM follow-up [#4](https://github.com/1998x-stack/vllm-tutorial/pull/4) | **PENDING FINAL REPORT** | **PENDING** | **PENDING**: keep byte checks and scope H1 gate to 01–18; legacy 28 requires its existing H2 | [PR workflow 44993479758](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993479758) |
+| vLLM `6e03739` (follow-up [#4](https://github.com/1998x-stack/vllm-tutorial/pull/4)) | PASS | PASS (legacy source, via GitHub branch Pages) | **PASS**: 15 public assets byte-identical; modernized H1 gates and legacy chapter 28 H2 gate | [PR 44993479758](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993479758); [main quality + public smoke 44993652459](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993652459); [Pages 44993652261](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993652261) |
 
 **Important:** github.com's "pages build and deployment" being green is not itself an end-to-end client-side Chromium or public content-verification result. In this record, **PASS live** is only used for an actual runner public-site smoke invocation with successful job steps. No GPU or real-vLLM model benchmark was run. The LLM-data post-deploy checker verifies byte consistency of representative pages and SVGs, not browser interactions for all chapters.
 
@@ -55,9 +55,9 @@
 
 ## 4. Remaining acceptance gates
 
-1. Finish vLLM #4 merge, full `master` custom workflow public-site smoke and separate Pages deployment.
-2. Record final hashes, GitHub Actions job statuses, and any public verification limitations here.
-3. Continue the issue-linked manual scientific and source-image quality work in math-posts #33 and xm-posts #182.
-4. Treat all non-run visual/math/GPU checks as **NOT VERIFIED** rather than silently PASS.
+1. **COMPLETED:** vLLM #4 merged as `6e03739ea1a60dc542627d2ca73433a11533f20d`; [main custom QA and public smoke](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993652459) passed and [branch Pages build](https://github.com/1998x-stack/vllm-tutorial/actions/runs/44993652261) passed. Existing Pages source is `legacy` and the workflow correctly avoids an unauthorized settings mutation.
+2. **COMPLETED:** LLM-data #9 merged as `645d8ad3f3c8d880dc161a0b49791c1f6616f5e1`; [public byte checks](https://github.com/1998x-stack/LLM-data-tutorial/actions/runs/44993503873) passed on 13 listed assets, and [Pages](https://github.com/1998x-stack/LLM-data-tutorial/actions/runs/44993503547) passed.
+3. **OPEN QUALITATIVE WORK:** continue manual scientific and source-image reviews tracked in math-posts #33, xm-posts #182 and vLLM #5. The independent algebra check for Jianping Q20 and Transformer §05 toy attention example are recorded as narrow verified subclaims on those issues; do not generalize to whole articles.
+4. Treat all non-run visual/math/GPU checks as **NOT VERIFIED** rather than silently PASS. Other production automation can open new PRs after this acceptance snapshot; specifically xm-posts #181 (Mamba) was opened during this work and is outside the original five-PR queue.
 
 All GitHub links above are public proof points. This report distinguishes **MERGED / CLOSED**, **CI PASS**, **PAGES PASS**, **PUBLIC SMOKE PASS**, and **NOT VERIFIED**.
